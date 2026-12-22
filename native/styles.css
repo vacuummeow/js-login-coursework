@@ -1,0 +1,295 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f6f3;
+  color: #222820;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.625rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+a {
+  color: #315740;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #254533;
+}
+
+:focus-visible {
+  outline: 2px solid #315740;
+  outline-offset: 3px;
+}
+
+header {
+  padding: 14px clamp(16px, 5vw, 56px);
+  border-bottom: 1px solid #d6dbd3;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+footer {
+  padding: 14px 16px;
+  color: #556053;
+  text-align: center;
+  font-size: 0.8125rem;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 16px 48px;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 26px;
+  border: 1px solid #d6dbd3;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button,
+input:not([type="checkbox"]) {
+  border: 1px solid #818b7e;
+  border-radius: 4px;
+  background: #fff;
+  color: #222820;
+  font: inherit;
+}
+
+button {
+  font-size: 0.875rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+fieldset button,
+.submit-button {
+  flex: 1;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+button:hover,
+#show-password[aria-pressed="true"] {
+  background: #edf1ec;
+}
+
+fieldset button:active {
+  background: #e3e9e2;
+}
+
+.submit-button {
+  border-color: #315740;
+  background: #315740;
+  color: #fff;
+  font-weight: 650;
+}
+
+.submit-button:hover,
+.submit-button:active {
+  background: #254533;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #556053;
+  font-size: 0.8125rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d6dbd3;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+input:not([type="checkbox"]):focus {
+  border-color: #315740;
+}
+
+input:not([type="checkbox"])[aria-invalid="true"] {
+  border-color: #9e3131;
+  background: #fff7f6;
+}
+
+.password-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.password-group .field-label {
+  grid-column: 1 / -1;
+}
+
+#password {
+  border-radius: 4px 0 0 4px;
+}
+
+#password:focus-visible,
+#show-password:focus-visible {
+  z-index: 1;
+}
+
+#show-password {
+  min-width: 84px;
+  padding: 0 8px;
+  border-left: 0;
+  border-radius: 0 4px 4px 0;
+  color: #315740;
+}
+
+#forgot-password {
+  align-self: flex-start;
+  font-size: 0.875rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 28px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #315740;
+  cursor: pointer;
+}
+
+#message {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#message:empty {
+  margin-top: -12px;
+}
+
+.error {
+  color: #9e3131;
+}
+
+.success {
+  color: #315740;
+}
+
+.registration {
+  color: #556053;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.confetti {
+  position: fixed;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #708b76;
+  pointer-events: none;
+  animation: confetti 0.85s ease-out forwards;
+}
+
+.confetti:nth-of-type(even) {
+  background: #987b54;
+}
+
+@keyframes confetti {
+  to {
+    transform: translate(var(--dx), -70px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-block: 24px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  input:not([type="checkbox"]) {
+    transition: none;
+  }
+}

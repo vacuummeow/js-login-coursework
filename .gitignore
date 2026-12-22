@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+**/.yarn/cache/
+**/.yarn/unplugged/
+**/.yarn/install-state.gz
+
+.env
+.env.*
+!.env.example
